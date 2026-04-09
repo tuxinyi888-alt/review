@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c0392b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2e86c1"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="410" y="30" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">
+    Two-Compartment LLPC - Antibody Model
+  </text>
+
+  <!-- Initial immune response (source) -->
+  <ellipse cx="90" cy="200" rx="70" ry="38" fill="#fef9e7" stroke="#b7950b" stroke-width="2"/>
+  <text x="90" y="195" font-size="13" text-anchor="middle" fill="#7d6608">Initial immune</text>
+  <text x="90" y="212" font-size="13" text-anchor="middle" fill="#7d6608">response</text>
+
+  <!-- Arrow: initial response -> LLPC (seeding P0) -->
+  <line x1="162" y1="200" x2="268" y2="200" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="215" y="188" font-size="14" text-anchor="middle" fill="#333" font-style="italic">P₀  (t = 0)</text>
+
+  <!-- LLPC compartment -->
+  <rect x="270" y="145" width="200" height="110" rx="10" ry="10"
+        fill="#eaf4fb" stroke="#2e86c1" stroke-width="2.5"/>
+  <text x="370" y="175" font-size="15" font-weight="bold" text-anchor="middle" fill="#1b4f72">
+    LLPC compartment
+  </text>
+  <text x="370" y="195" font-size="12" text-anchor="middle" fill="#1b4f72">
+    (bone marrow)
+  </text>
+  <text x="370" y="228" font-size="20" font-style="italic" text-anchor="middle" fill="#1b4f72">
+    P(t)
+  </text>
+
+  <!-- LLPC decay (mu_P) -->
+  <line x1="370" y1="255" x2="370" y2="345" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="385" y="305" font-size="15" font-style="italic" fill="#c0392b">μ_P · P(t)</text>
+  <text x="370" y="365" font-size="12" text-anchor="middle" fill="#7b241c">(decline, no self-renewal)</text>
+
+  <!-- Arrow LLPC -> Serum (secretion phi P(t)) -->
+  <line x1="470" y1="200" x2="580" y2="200" stroke="#2e86c1" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="525" y="188" font-size="15" text-anchor="middle" fill="#1b4f72" font-style="italic">φ · P(t)</text>
+  <text x="525" y="220" font-size="11" text-anchor="middle" fill="#1b4f72">(secretion)</text>
+
+  <!-- Serum antibody compartment -->
+  <rect x="582" y="145" width="200" height="110" rx="10" ry="10"
+        fill="#eafaf1" stroke="#1e8449" stroke-width="2.5"/>
+  <text x="682" y="175" font-size="15" font-weight="bold" text-anchor="middle" fill="#145a32">
+    Serum antibody
+  </text>
+  <text x="682" y="195" font-size="12" text-anchor="middle" fill="#145a32">
+    compartment
+  </text>
+  <text x="682" y="228" font-size="20" font-style="italic" text-anchor="middle" fill="#145a32">
+    A(t)
+  </text>
+
+  <!-- Serum antibody clearance (mu_A A(t)) -->
+  <line x1="682" y1="255" x2="682" y2="345" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="697" y="305" font-size="15" font-style="italic" fill="#c0392b">μ_A · A(t)</text>
+  <text x="682" y="365" font-size="12" text-anchor="middle" fill="#7b241c">(clearance)</text>
+
+  <!-- Equations box -->
+  <rect x="60" y="395" width="720" height="55" rx="6" ry="6" fill="#fbfbfb" stroke="#bbb" stroke-width="1"/>
+  <text x="90" y="420" font-size="14" fill="#222" font-style="italic">
+    dP/dt = − μ_P P(t),     P(0) = P₀
+  </text>
+  <text x="430" y="420" font-size="14" fill="#222" font-style="italic">
+    dA/dt = φ P(t) − μ_A A(t)
+  </text>
+  <text x="90" y="440" font-size="11" fill="#555">
+    Assumption: LLPCs do not proliferate during the waning phase (no self-renewal / no feedback).
+  </text>
+</svg>
